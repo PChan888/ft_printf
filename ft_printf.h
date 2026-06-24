@@ -1,32 +1,32 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line_bonus.h                              :+:      :+:    :+:   */
+/*   ft_printf.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: kaichan <kaichan@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/08 17:22:38 by kaichan           #+#    #+#             */
-/*   Updated: 2025/11/19 22:29:34 by kaichan          ###   ########.fr       */
+/*   Created: 2025/11/07 14:51:30 by kaichan           #+#    #+#             */
+/*   Updated: 2025/11/07 23:28:20 by kaichan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef GET_NEXT_LINE_BONUS_H
-# define GET_NEXT_LINE_BONUS_H
+#ifndef FT_PRINTF_H
+# define FT_PRINTF_H
 
-# ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 42
-# endif
-
-# include <fcntl.h>
 # include <stdio.h>
-# include <stdlib.h>
 # include <unistd.h>
+# include <stdlib.h>
+# include <stdarg.h>
+# include <stdint.h>
 
-char	*get_next_line(int fd);
-char	*ft_strjoin(char *s1, char *s2);
-char	*ft_strdup(const char *src);
-char	*ft_substr(char const *s, unsigned int start, size_t len);
-char	*ft_strchr(const char *s, int c);
-size_t	ft_strlen(const char *s);
+// Main ft_printf function
+int	ft_printf(const char *fmt, ...);
+// ft_convert helper functions
+int	ft_printchar(char c);
+int	ft_printstr(char *s);
+int	ft_printnbr(int nb);
+int	ft_printunsigned(unsigned int nb);
+int	ft_printhex(unsigned long long int n, char fmt);
+int	ft_printpointer(uintptr_t p);
 
 #endif
